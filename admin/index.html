@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Админка</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/style.css">
+<style>.w{max-width:760px;margin:0 auto;padding:0 14px}label{display:block;text-align:left;margin:12px 0 2px;font-size:.9rem;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:12px;color:var(--ink)}textarea{min-height:70px}
+.g{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}.g button{padding:6px 0;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:inherit;font-size:.8rem}
+.g .open{background:#d8f3e3}.g .locked{background:#ffd9df}.g .cur{outline:3px solid var(--rose)}.card{text-align:left}.row{display:flex;gap:8px}.row>*{flex:1}.btn{font-size:1.2rem}.daybar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px;margin:8px auto;box-shadow:0 6px 16px rgba(238,134,168,.25)}.daybar b{font:400 1.8rem var(--s);color:var(--rd);min-width:150px;text-align:center}.daybar button{font-size:1.5rem;border:0;background:var(--rose);color:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer}.tb{text-align:center}</style></head><body>
+<style>body:not(.ok) .w{display:none}#gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg)}body.ok #gate{display:none}
+#gate form{background:#fff;border:2px solid var(--line);border-radius:26px;padding:26px;text-align:center;box-shadow:0 12px 34px rgba(238,134,168,.25);width:min(92vw,340px)}#gate input{margin:12px 0}#gate p{color:#d9648c;min-height:1.4em}</style>
+<div id="gate"><form id="gf"><h2>Админка</h2><input type="password" id="gp" placeholder="Пароль" autocomplete="current-password"><button class="btn b" type="submit">Войти</button><p id="ge"></p></form></div>
+<script>
+function sha256(m){const u=unescape(encodeURIComponent(m)),l=u.length,n=(((l+8)>>6)+1)*16,w=new Array(n).fill(0),K=[],H=[],fr=x=>(x-Math.floor(x))*4294967296|0,R=(x,k)=>x>>>k|x<<(32-k);
+ for(let p=2;K.length<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d==0){ok=0;break}if(ok){if(H.length<8)H.push(fr(Math.sqrt(p)));K.push(fr(Math.cbrt(p)))}}
+ for(let i=0;i<l;i++)w[i>>2]|=u.charCodeAt(i)<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);w[n-1]=l*8;
+ for(let j=0;j<n;j+=16){const a=w.slice(j,j+16);for(let i=16;i<64;i++){const s0=R(a[i-15],7)^R(a[i-15],18)^(a[i-15]>>>3),s1=R(a[i-2],17)^R(a[i-2],19)^(a[i-2]>>>10);a[i]=(a[i-16]+s0+a[i-7]+s1)|0}
+  let[A,B,C,D,E,F,G,I]=H;for(let i=0;i<64;i++){const t1=(I+(R(E,6)^R(E,11)^R(E,25))+((E&F)^(~E&G))+K[i]+a[i])|0,t2=((R(A,2)^R(A,13)^R(A,22))+((A&B)^(A&C)^(B&C)))|0;I=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0}
+  H[0]=(H[0]+A)|0;H[1]=(H[1]+B)|0;H[2]=(H[2]+C)|0;H[3]=(H[3]+D)|0;H[4]=(H[4]+E)|0;H[5]=(H[5]+F)|0;H[6]=(H[6]+G)|0;H[7]=(H[7]+I)|0}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const PH='756cba48229a641c165814d59e8e9847643db10febc0587ddec45c292340478e';
+if(sessionStorage.r100adm==='1')document.body.classList.add('ok');
+document.getElementById('gf').onsubmit=e=>{e.preventDefault();if(sha256('r100:'+document.getElementById('gp').value)===PH){sessionStorage.r100adm='1';document.body.classList.add('ok')}else{document.getElementById('ge').textContent='Неверный пароль'}};
+</script><div class="w">
+<nav class="top"><a href="../index.html" style="margin:0">← Карта</a><b>Админка</b><span></span></nav>
+<div class="daybar"><button id="pv">‹</button><b id="dn">День 1</b><button id="nx">›</button></div>
+<div class="card"><label>Имя</label><input id="her"><label>Дата начала проекта (день 1)</label><input type="date" id="st"><label>Персонаж на карте (PNG, лучше без фона)</label><input id="chp" placeholder="assets/character.png"><input type="file" accept="image/*" id="chf">
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="oa" style="width:auto"> Тестовый режим: все дни открыты</label><p class="hint">Зелёный день: открыт принудительно. Красный: закрыт. Без цвета: по дате.</p><div class="g" id="g"></div></div>
+<div class="card" id="f"></div>
+<div class="card"><h3>Все причины списком</h3><p class="hint">Одна причина на строку: первая строка — день 1, вторая — день 2 и так далее. Пустые строки пропускаются.</p><textarea id="bulk" style="min-height:180px"></textarea><button class="btn b" id="bk">Применить</button> <span class="hint" id="bm"></span></div>
+<div class="card"><button class="btn b" id="ex">Скачать data.js</button>
+<p class="hint">Скачай data.js, положи его в папку data/ репозитория, а загруженные файлы (ссылки ниже) положи в assets/.</p><div id="fl"></div></div></div>
+<script src="../data/data.js"></script><script src="../shared/core.js"></script><script>
+const D=JSON.parse(JSON.stringify(R.D));D.days=D.days||{};let cur=+sessionStorage.r100cur||1;const $=i=>document.getElementById(i),sv=()=>{D._fp=R.fpub;localStorage.r100draft=JSON.stringify(D)};
+const GAMES={'':'— без игры —',maze:'1 Лабиринт',puzzle:'2 Пазл',batracer:'3 Bat Racer',catch:'4 Лови сердечки',quiz:'5 Викторина',lockpick:'6 Взлом замка',simon:'7 Повтори последовательность',fishing:'8 Рыбалка',melody:'9 Угадай мелодию',hero:'10 Угадай героя'};
+const nn=(n,f)=>{const a=[];for(let i=1;i<=n;i++)a.push(...f(i));return a};
+const PF={batracer:[['char1','Персонаж: спрайт 1 (крылья вверх)','file'],['char2','Персонаж: спрайт 2 (крылья вниз)','file'],['bg','Фон','file'],['pipe','Колонна (шапка сверху)','file']],
+catch:[['char','Персонаж, который ловит','file'],['bg','Фон','file'],...nn(7,i=>[['item'+i,'Предмет '+i,'file']])],
+quiz:[['qs','Вопросы (нужно 5): по строке «вопрос | вариант | вариант | вариант | номер правильного»','area']],
+lockpick:[['lock','Фото замка','file']],
+simon:nn(6,i=>[['img'+i,'Картинка '+i,'file']]),
+melody:nn(3,i=>[['audio'+i,'Трек '+i+': аудио','file'],['options'+i,'Трек '+i+': варианты через ;','text'],['answer'+i,'Трек '+i+': номер правильного','text']]),
+hero:nn(5,i=>[['photo'+i,'Герой '+i+': картинка','file'],['options'+i,'Герой '+i+': варианты через ;','text'],['answer'+i,'Герой '+i+': номер правильного','text']])};
+const A=(k,v)=>{D.days[cur]=D.days[cur]||{};D.days[cur][k]=v;sv();grid()};
+function grid(){$('g').innerHTML='';for(let n=1;n<=100;n++){const b=document.createElement('button'),a=(D.days[n]||{}).access;b.textContent=n;b.className=(a=='open'?'open ':a=='locked'?'locked ':'')+(n==cur?'cur':'');b.onclick=()=>setDay(n,1);$('g').appendChild(b)}}
+function inp(l,v,t,cb,id){return `<label>${l}</label>`+(t=='area'?`<textarea data-k="${id}">${v||''}</textarea>`:`<input data-k="${id}" value="${(v||'').toString().replace(/"/g,'&quot;')}">`)}
+function form(){const d=D.days[cur]||{},p=d.p||{};let h=`<h2>День ${cur}</h2><label>Игра</label><select id="gm">${Object.entries(GAMES).map(([k,v])=>`<option value="${k}" ${d.game==k?'selected':''}>${v}</option>`).join('')}</select>
+<label>Доступ</label><select id="ac">${[['auto','по дате'],['open','открыт'],['locked','закрыт']].map(([k,v])=>`<option value="${k}" ${(d.access||'auto')==k?'selected':''}>${v}</option>`).join('')}</select>`;
+h+=inp('Причина, почему я тебя люблю',d.reason,'area',0,'reason')+inp('Воспоминание',d.memory,'area',0,'memory')+inp('Заметка / признание',d.note,'area',0,'note')+inp('Фото к причине (путь в assets/)',d.photo,'t',0,'photo')+`<input type="file" accept="image/*" data-up="photo">`;
+(PF[d.game]||[]).forEach(([k,l,t])=>{h+=inp(l,p[k],t=='area'?'area':'t',0,'p.'+k)+(t=='file'?`<input type="file" data-up="p.${k}">`:'')});
+$('f').innerHTML=h;$('gm').onchange=e=>{A('game',e.target.value);form()};$('ac').onchange=e=>A('access',e.target.value);
+$('f').querySelectorAll('[data-k]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.k;if(k.startsWith('p.')){D.days[cur]=D.days[cur]||{};(D.days[cur].p=D.days[cur].p||{})[k.slice(2)]=el.value;sv()}else A(k,el.value)});
+$('f').querySelectorAll('[data-up]').forEach(el=>el.onchange=async()=>{const f=el.files[0];if(!f)return;const nm='assets/'+f.name;await R.put(nm,f);const k=el.dataset.up;if(k.startsWith('p.')){D.days[cur]=D.days[cur]||{};(D.days[cur].p=D.days[cur].p||{})[k.slice(2)]=nm}else A(k,nm);sv();form();files()})}
+async function files(){const fs=await R.files();$('fl').innerHTML=fs.length?'<p class="hint">Загруженные файлы (положи в папку assets/):</p>':'';fs.forEach(([k,b])=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=k.replace('assets/','');a.textContent='⬇ '+k.replace('assets/','');a.style.display='block';$('fl').appendChild(a)})}
+$('her').value=D.herName||'';$('her').oninput=e=>{D.herName=e.target.value;sv()};$('st').value=D.start||'';$('st').onchange=e=>{D.start=e.target.value;sv()};
+$('ex').onclick=()=>{sv();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.PROJECT_DATA='+JSON.stringify(D,(k,v)=>k=='_fp'?undefined:v,1)+';'],{type:'text/javascript'}));a.download='data.js';a.click()};
+$('chp').value=D.character||'';$('chp').oninput=e=>{D.character=e.target.value;sv()};$('chf').onchange=async()=>{const f=$('chf').files[0];if(!f)return;const nm='assets/'+f.name;await R.put(nm,f);D.character=nm;$('chp').value=nm;sv();files()};
+$('oa').checked=!!D.openAll;$('oa').onchange=e=>{D.openAll=e.target.checked;sv()};
+$('bulk').value=Array.from({length:100},(_,i)=>(D.days[i+1]||{}).reason||'').join('\n');
+$('bk').onclick=()=>{let c=0;$('bulk').value.split('\n').slice(0,100).forEach((t,i)=>{t=t.trim();if(t){const n=i+1;D.days[n]=D.days[n]||{};D.days[n].reason=t;c++}});sv();form();$('bm').textContent='Записано причин: '+c}
+sv();
+grid();form();files();
+function setDay(n,sc){cur=Math.max(1,Math.min(100,n));sessionStorage.r100cur=cur;$('dn').textContent='День '+cur+(cur%25==0?' ✨':'');form();grid();if(sc)$('f').scrollIntoView({behavior:'smooth',block:'start'})}
+$('pv').onclick=()=>setDay(cur-1);$('nx').onclick=()=>setDay(cur+1);
+setDay(cur);
+</script></body></html>
