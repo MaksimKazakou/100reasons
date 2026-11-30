@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600&display=swap');
+:root{--bg:#fff4f7;--ink:#6e4458;--rose:#ee86a8;--rd:#d9648c;--line:#f7d0de;--mute:#b08a9d;--s:'Marck Script',cursive}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 Nunito,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 8%,#ffd6e4,transparent 40%),radial-gradient(circle at 92% 70%,#ebdffa,transparent 42%),radial-gradient(circle at 30% 100%,#ffe6d9,transparent 40%),var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 40px}
+h1,h2,h3{font-family:var(--s);font-weight:400;color:var(--rd);line-height:1.15}
+a{color:var(--rd)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:640px;margin:0 auto;font-size:1.05rem}
+.top a{text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:20px;padding:4px 14px;margin-left:6px}
+.top b{font:400 1.7rem var(--s);color:var(--rd)}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px;max-width:640px;margin:14px auto;box-shadow:0 12px 34px rgba(238,134,168,.2);text-align:center}
+.card.sp{border-color:var(--rose);box-shadow:0 12px 40px rgba(238,134,168,.45)}
+.hint{color:var(--mute);font-size:.92rem;margin-top:10px}
+.btn,button.b{font:400 1.45rem var(--s);padding:8px 26px;border-radius:30px;border:0;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(238,134,168,.4);text-decoration:none;display:inline-block;margin:6px}
+.btn.alt{background:#fff;color:var(--rd);border:2px solid var(--line);box-shadow:none}
+.opt{display:block;width:100%;font:inherit;padding:11px;margin:8px 0;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.ok{background:#d8f3e3;border-color:#8fd3ae}.opt.bad{background:#ffd9df;border-color:#f19aab}
+canvas{max-width:100%;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 24px rgba(190,90,130,.25);background:#fff;touch-action:none}
+.reason{font:400 2rem/1.25 var(--s);color:var(--rd);margin:8px 0}
+.reveal img{max-width:100%;border:8px solid #fff;border-radius:6px;box-shadow:0 8px 22px rgba(190,90,130,.3);margin:12px 0}
+.h{position:fixed;pointer-events:none;z-index:99;font-size:24px;animation:pop 1.5s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0}}
+.pz{display:grid;gap:3px;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
+.pz button{position:relative;overflow:hidden;border:0;padding:0;border-radius:8px;background:#ffe3ec;cursor:pointer;font:400 2rem var(--s)}
+.pz img{position:absolute;max-width:none;object-fit:cover;pointer-events:none}.pz .sel{outline:3px solid var(--rose)}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:260px;margin:14px auto}
+.sm button{aspect-ratio:1;border:0;border-radius:24px;font-size:2.6rem;opacity:.55;cursor:pointer}.sm button.on{opacity:1;transform:scale(1.08);box-shadow:0 0 24px #fff}
+.note{margin:12px 0 4px;font-size:1.08rem;line-height:1.65;color:var(--ink);white-space:pre-line}
+.mem{margin-top:20px;padding-top:18px;border-top:2px dashed var(--line)}
+.mem img{display:block;margin:0 auto 6px;max-height:420px;object-fit:contain}
+.cap{font:400 1.55rem/1.3 var(--s);color:var(--rd);margin-top:6px;white-space:pre-line}
+.mem{margin-bottom:14px}

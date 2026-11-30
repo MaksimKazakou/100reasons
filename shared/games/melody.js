@@ -1,0 +1,4 @@
+(window.G=window.G||{}).melody=async(box,o,win)=>{const p=o.p,R=[];for(let i=1;i<=3;i++){const op=(p['options'+i]||'').split(';').map(s=>s.trim()).filter(Boolean);if(op.length||p['audio'+i])R.push({op,au:p['audio'+i],ans:+p['answer'+i]})}
+if(!R.length)R.push({op:(p.options||'').split(';').map(s=>s.trim()).filter(Boolean),au:p.audio,ans:+p.answer});let i=0;
+const show=async()=>{if(i>=R.length)return win();const r=R[i],a=await o.u(r.au);box.innerHTML=`<h3>Угадай мелодию</h3><p class="hint">Трек ${i+1} из ${R.length}</p>${a?`<audio controls src="${a}" style="width:100%;margin:10px 0"></audio>`:'<p class="hint">Загрузи аудио в админке</p>'}`;
+ r.op.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(k+1==r.ans){b.classList.add('ok');box.querySelectorAll('.opt').forEach(z=>z.disabled=true);setTimeout(()=>{i++;show()},800)}else{b.classList.add('bad');b.disabled=true}};box.appendChild(b)})};show()};

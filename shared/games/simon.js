@@ -1,0 +1,8 @@
+(window.G=window.G||{}).simon=async(box,o,win)=>{const p=o.p,L=[8,10,12][o.d-1]||8,col=['#f8a5c2','#b9a4f0','#8fd3ae','#ffcf8a','#9fd0f5','#f5e08a'],em=['💗','💜','💚','🧡','💙','💛'];
+const us=[];for(let i=1;i<=6;i++)us.push(await o.u(p['img'+i]));
+box.innerHTML=`<h3>Повтори последовательность</h3><div class="sm" style="grid-template-columns:repeat(3,1fr);max-width:400px"></div><p class="hint" id="m"></p>`;
+const g=box.querySelector('.sm'),m=box.querySelector('#m'),bs=em.map((e,i)=>{const b=document.createElement('button');b.style.cssText=`background:${col[i]};overflow:hidden;padding:0;border-radius:18px;transition:transform .12s,filter .12s,opacity .12s`;
+ if(us[i]){const im=new Image();im.src=us[i];im.style.cssText='width:100%;height:100%;object-fit:cover;pointer-events:none';b.appendChild(im)}else b.textContent=e;g.appendChild(b);return b});
+let seq=[],k=0,lock=1;const fl=(i,d)=>new Promise(r=>{bs[i].classList.add('on');bs[i].style.filter='brightness(1.25)';setTimeout(()=>{bs[i].classList.remove('on');bs[i].style.filter='';setTimeout(r,d*.45)},d)});
+const next=async()=>{lock=1;k=0;seq.push(Math.random()*6|0);m.textContent=`Раунд ${seq.length} из ${L}. Смотри внимательно`;await new Promise(r=>setTimeout(r,550));const d=Math.max(210,420-seq.length*20);for(const i of seq)await fl(i,d);m.textContent='Теперь повтори!';lock=0};
+bs.forEach((b,i)=>b.onclick=async()=>{if(lock)return;await fl(i,160);if(i!=seq[k]){lock=1;m.textContent='Ошибка! Начнём заново ♥';seq=[];await new Promise(r=>setTimeout(r,700));return next()}if(++k==seq.length){if(seq.length==L){lock=1;win()}else next()}});next()};
