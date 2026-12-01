@@ -1,0 +1,1482 @@
+window.PROJECT_DATA={
+ "start": "2026-12-01",
+ "herName": "Ирки",
+ "openAll": false,
+ "music": "assets/music.mp3",
+ "days": {
+  "1": {
+   "game": "maze",
+   "d": 2,
+   "access": "auto",
+   "reason": " Я люблю тебя потому что ты даришь мне чувство спокойствия",
+   "memory": "Помнишь ета ми смотрели вместе куража",
+   "note": "Рядом с тобой мне тепло, уютно и спокойно, будто весь мир на время перестаёт иметь значение. Мне невероятно нравится знать, что у меня есть ты. Ты всегда можешь меня успокоить и я всегда чувствую себя лучше рядом с тобой<3",
+   "photo": "assets/1_pomni.jpg",
+   "p": {
+    "character": "assets/1_char.gif",
+    "finish": "assets/1_finish.png",
+    "bg": "assets/1_floor.png"
+   }
+  },
+  "2": {
+   "game": "puzzle",
+   "d": 2,
+   "access": "auto",
+   "reason": "Я люблю тебя потому что ты делаешь меня счастливым.",
+   "memory": "А сегодня у ирки новые милашке)",
+   "note": "Рядом с тобой даже самый обычный день становится особенным. Ты умеешь одним своим присутствием сделать моё настроение намного лучше. Каждый день с тобой такой крутой что я даже не могу выбрать какой был лучшим - ибо они все лучшие!",
+   "photo": "assets/2_pomni.jpg",
+   "p": {
+    "photo": "assets/2.png"
+   }
+  },
+  "3": {
+   "game": "batracer",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "char1": "assets/3_char_up.png",
+    "char2": "assets/3_char_down.png",
+    "bg": "assets/3_bg.png",
+    "pipe": "assets/3_bar.png",
+    "goal": 50
+   }
+  },
+  "4": {
+   "game": "catch",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "goal": 67,
+    "char": "assets/4_char.gif",
+    "bg": "assets/4_bg.png",
+    "item1": "assets/4_item1.png",
+    "item2": "assets/4_item2.png",
+    "item3": "assets/4_item3.png",
+    "item4": "assets/4_item4.png",
+    "item5": "assets/4_item5.png",
+    "item6": "assets/4_item6.png",
+    "item7": "assets/4_item7.png"
+   }
+  },
+  "5": {
+   "game": "quiz",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "qs": "Вопрос 1? | Вариант 1 | Вариант 2 | Вариант 3 | 1\nВопрос 2? | Вариант 1 | Вариант 2 | Вариант 3 | 1\nВопрос 3? | Вариант 1 | Вариант 2 | Вариант 3 | 1\nВопрос 4? | Вариант 1 | Вариант 2 | Вариант 3 | 1\nВопрос 5? | Вариант 1 | Вариант 2 | Вариант 3 | 1"
+   }
+  },
+  "6": {
+   "game": "lockpick",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "lock": ""
+   }
+  },
+  "7": {
+   "game": "simon",
+   "d": 2,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "img1": "",
+    "img2": "",
+    "img3": "",
+    "img4": "",
+    "img5": "",
+    "img6": ""
+   }
+  },
+  "8": {
+   "game": "fishing",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "9": {
+   "game": "melody",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "audio1": "",
+    "audio2": "",
+    "audio3": "",
+    "options1": "Песня 1; Песня 2; Песня 3",
+    "options2": "Песня 1; Песня 2; Песня 3",
+    "options3": "Песня 1; Песня 2; Песня 3",
+    "answer1": "1",
+    "answer2": "1",
+    "answer3": "1"
+   }
+  },
+  "10": {
+   "game": "hero",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {
+    "photo1": "",
+    "photo2": "",
+    "photo3": "",
+    "photo4": "",
+    "photo5": "",
+    "options1": "Герой 1; Герой 2; Герой 3",
+    "options2": "Герой 1; Герой 2; Герой 3",
+    "options3": "Герой 1; Герой 2; Герой 3",
+    "options4": "Герой 1; Герой 2; Герой 3",
+    "options5": "Герой 1; Герой 2; Герой 3",
+    "answer1": "1",
+    "answer2": "1",
+    "answer3": "1",
+    "answer4": "1",
+    "answer5": "1"
+   }
+  },
+  "11": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "12": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "13": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "14": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "15": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "16": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "17": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "18": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "19": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "20": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "21": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "22": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "23": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "24": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "25": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "26": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "27": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "28": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "29": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "30": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "31": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "32": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "33": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "34": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "35": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "36": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "37": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "38": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "39": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "40": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "41": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "42": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "43": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "44": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "45": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "46": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "47": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "48": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "49": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "50": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "51": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "52": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "53": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "54": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "55": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "56": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "57": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "58": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "59": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "60": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "61": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "62": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "63": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "64": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "65": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "66": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "67": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "68": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "69": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "70": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "71": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "72": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "73": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "74": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "75": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "76": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "77": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "78": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "79": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "80": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "81": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "82": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "83": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "84": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "85": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "86": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "87": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "88": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "89": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "90": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "91": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "92": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "93": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "94": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "95": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "96": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "97": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "98": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "99": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  },
+  "100": {
+   "game": "",
+   "d": 1,
+   "access": "auto",
+   "reason": "",
+   "memory": "",
+   "note": "",
+   "photo": "",
+   "p": {}
+  }
+ },
+ "zoneBg": [
+  "assets/forest.png",
+  "assets/city.png",
+  "assets/desert.png",
+  "assets/beach.png",
+  "assets/islands.png",
+  "assets/frost.png",
+  "assets/sky.png",
+  "assets/space.png"
+ ],
+ "character": "assets/lion.png",
+ "path": {
+  "1": [
+   43.4,
+   166
+  ],
+  "2": [
+   57.9,
+   219
+  ],
+  "3": [
+   33.4,
+   274
+  ],
+  "4": [
+   70.8,
+   382
+  ],
+  "5": [
+   34.2,
+   484
+  ],
+  "6": [
+   53.5,
+   551
+  ],
+  "7": [
+   72.7,
+   609
+  ],
+  "8": [
+   45.6,
+   700
+  ],
+  "9": [
+   75.3,
+   797
+  ],
+  "10": [
+   55,
+   864
+  ],
+  "11": [
+   31.6,
+   931
+  ],
+  "12": [
+   66.4,
+   1026
+  ],
+  "13": [
+   34.1,
+   281
+  ],
+  "14": [
+   60.6,
+   401
+  ],
+  "15": [
+   81.6,
+   471
+  ],
+  "16": [
+   53.2,
+   513
+  ],
+  "17": [
+   28.7,
+   572
+  ],
+  "18": [
+   62.2,
+   624
+  ],
+  "19": [
+   91.4,
+   686
+  ],
+  "20": [
+   70.4,
+   780
+  ],
+  "21": [
+   44.9,
+   853
+  ],
+  "22": [
+   84.7,
+   929
+  ],
+  "23": [
+   78.9,
+   1025
+  ],
+  "24": [
+   56.1,
+   1110
+  ],
+  "25": [
+   27.7,
+   1040
+  ],
+  "26": [
+   89.6,
+   285
+  ],
+  "27": [
+   59.1,
+   322
+  ],
+  "28": [
+   28.3,
+   324
+  ],
+  "29": [
+   24,
+   444
+  ],
+  "30": [
+   43,
+   508
+  ],
+  "31": [
+   67.2,
+   551
+  ],
+  "32": [
+   58.3,
+   657
+  ],
+  "33": [
+   73.1,
+   736
+  ],
+  "34": [
+   46.6,
+   793
+  ],
+  "35": [
+   22.4,
+   832
+  ],
+  "36": [
+   27.2,
+   924
+  ],
+  "37": [
+   52.2,
+   1026
+  ],
+  "38": [
+   95.3,
+   137
+  ],
+  "39": [
+   93.9,
+   277
+  ],
+  "40": [
+   68.4,
+   317
+  ],
+  "41": [
+   47.9,
+   361
+  ],
+  "42": [
+   61.6,
+   415
+  ],
+  "43": [
+   78.9,
+   492
+  ],
+  "44": [
+   59.4,
+   559
+  ],
+  "45": [
+   26.9,
+   579
+  ],
+  "46": [
+   53.7,
+   675
+  ],
+  "47": [
+   77.4,
+   758
+  ],
+  "48": [
+   62,
+   863
+  ],
+  "49": [
+   31.5,
+   838
+  ],
+  "50": [
+   8.4,
+   916
+  ],
+  "51": [
+   87.8,
+   152
+  ],
+  "52": [
+   10.6,
+   186
+  ],
+  "53": [
+   31.2,
+   257
+  ],
+  "54": [
+   40.6,
+   375
+  ],
+  "55": [
+   87.1,
+   395
+  ],
+  "56": [
+   78.6,
+   545
+  ],
+  "57": [
+   10.7,
+   550
+  ],
+  "58": [
+   37,
+   628
+  ],
+  "59": [
+   92.9,
+   791
+  ],
+  "60": [
+   62,
+   798
+  ],
+  "61": [
+   17.1,
+   894
+  ],
+  "62": [
+   49.2,
+   1026
+  ],
+  "63": [
+   92.3,
+   164
+  ],
+  "64": [
+   67.9,
+   241
+  ],
+  "65": [
+   10.7,
+   346
+  ],
+  "66": [
+   31.8,
+   416
+  ],
+  "67": [
+   58.3,
+   471
+  ],
+  "68": [
+   81.8,
+   507
+  ],
+  "69": [
+   42.4,
+   618
+  ],
+  "70": [
+   71.4,
+   647
+  ],
+  "71": [
+   81.8,
+   752
+  ],
+  "72": [
+   55,
+   828
+  ],
+  "73": [
+   23.4,
+   831
+  ],
+  "74": [
+   64,
+   959
+  ],
+  "75": [
+   69.4,
+   1110
+  ],
+  "76": [
+   26.4,
+   196
+  ],
+  "77": [
+   69.8,
+   243
+  ],
+  "78": [
+   95.6,
+   312
+  ],
+  "79": [
+   64.8,
+   360
+  ],
+  "80": [
+   32.3,
+   463
+  ],
+  "81": [
+   7.1,
+   602
+  ],
+  "82": [
+   34.7,
+   639
+  ],
+  "83": [
+   58.7,
+   564
+  ],
+  "84": [
+   74.6,
+   664
+  ],
+  "85": [
+   90.6,
+   833
+  ],
+  "86": [
+   58.6,
+   886
+  ],
+  "87": [
+   51.9,
+   1046
+  ],
+  "88": [
+   19.7,
+   1110
+  ],
+  "89": [
+   88.7,
+   22
+  ],
+  "90": [
+   31.9,
+   75
+  ],
+  "91": [
+   8.3,
+   156
+  ],
+  "92": [
+   15.3,
+   290
+  ],
+  "93": [
+   91.9,
+   238
+  ],
+  "94": [
+   87,
+   396
+  ],
+  "95": [
+   40.6,
+   392
+  ],
+  "96": [
+   10.6,
+   588
+  ],
+  "97": [
+   94.2,
+   473
+  ],
+  "98": [
+   66.5,
+   658
+  ],
+  "99": [
+   11.9,
+   765
+  ],
+  "100": [
+   54,
+   908
+  ]
+ },
+ "musicVolume": 0.4
+};
