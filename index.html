@@ -9,11 +9,9 @@ footer{text-align:center;color:var(--mute);padding:20px}
 #hearts{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #hearts i{position:absolute;top:-40px;font-style:normal;color:#f48fb1;opacity:.55;animation:hf linear infinite}
 @keyframes hf{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(var(--sw),55vh) rotate(18deg)}100%{transform:translate(0,112vh) rotate(-12deg)}}
-.snd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--rd);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(238,134,168,.35)}
-.snd[hidden]{display:none}.snd.off{opacity:.65}
 @media (prefers-reduced-motion:reduce){#hearts{display:none}}
 </style></head><body>
-<div id="hearts"></div><button class="snd" id="snd" aria-label="Музыка вкл/выкл" hidden>♪</button>
+<div id="hearts"></div>
 <header><h1 id="t"></h1><div class="pr" id="pr"></div></header><main id="m"></main>
 <script src="data/data.js"></script><script src="shared/core.js"></script><script src="shared/map.js"></script>
 <script>
@@ -44,15 +42,4 @@ if(fresh.length){const[k,z]=fresh[0],o=z.querySelector('.fogover');const go=sess
 // Падающие розовые сердечки на фоне (видны там, где нет карты)
 (()=>{const h=document.getElementById('hearts'),n=innerWidth<600?9:14;for(let k=0;k<n;k++){const e=document.createElement('i');e.textContent='♥';e.style.left=(Math.random()*96)+'%';e.style.fontSize=(14+Math.random()*20)+'px';
  e.style.animationDuration=(11+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*20)+'s';e.style.setProperty('--sw',(Math.random()*60-30)+'px');h.appendChild(e)}})();
-// Музыка на главной
-(()=>{const src=R.D.music,btn=document.getElementById('snd');if(!src)return;const a=new Audio(),vol=R.D.musicVolume==null?.4:R.D.musicVolume;a.loop=true;a.volume=0;a.preload='auto';
- let muted=localStorage.r100mute=='1',started=false;R.url(src).then(u=>{a.src=u});
- const upd=()=>{btn.textContent=(!a.paused&&!muted)?'♪':'🔇';btn.classList.toggle('off',a.paused||muted)};
- a.oncanplay=()=>{btn.hidden=false;upd()};a.onerror=()=>{btn.hidden=true};
- const fade=()=>{let v=0;const t=setInterval(()=>{v=Math.min(vol,v+.02);a.volume=v;if(v>=vol)clearInterval(t)},80)};
- const start=()=>{if(started||muted)return;a.play().then(()=>{started=true;fade();upd();['pointerup','click','keydown','touchend'].forEach(ev=>removeEventListener(ev,start))}).catch(()=>{})};
- ['pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,start));
- btn.onclick=()=>{muted=!muted;localStorage.r100mute=muted?'1':'0';if(muted){a.pause()}else{a.volume=0;a.play().then(()=>{started=true;fade();upd()}).catch(()=>{})}setTimeout(upd,60)};
- document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(started&&!muted)a.play().catch(()=>{})});
-})();
 </script></body></html>
