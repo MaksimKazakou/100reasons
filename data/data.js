@@ -43,7 +43,7 @@ window.PROJECT_DATA={
     "char2": "assets/3_char_down.png",
     "bg": "assets/3_bg.png",
     "pipe": "assets/3_bar.png",
-    "goal": 50
+    "goal": 20
    }
   },
   "4": {
@@ -165,24 +165,38 @@ window.PROJECT_DATA={
    }
   },
   "11": {
-   "game": "",
+   "game": "find",
    "d": 1,
    "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
-   "p": {}
+   "p": {
+    "target": "",
+    "bg": "",
+    "obj1": "",
+    "obj2": "",
+    "obj3": "",
+    "obj4": "",
+    "obj5": "",
+    "obj6": "",
+    "obj7": "",
+    "obj8": ""
+   }
   },
   "12": {
-   "game": "",
+   "game": "shell",
    "d": 1,
    "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
-   "p": {}
+   "p": {
+    "cup": "",
+    "item": ""
+   }
   },
   "13": {
    "game": "",
