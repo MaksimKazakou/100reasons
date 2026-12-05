@@ -81,14 +81,14 @@ window.PROJECT_DATA={
   },
   "6": {
    "game": "lockpick",
-   "d": 1,
+   "d": 2,
    "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
+   "reason": "Я люблю тебя потому что мне нравится твой голос",
+   "memory": "Гуляли и смотрели пластинки",
+   "note": "Я могу слушать тебя часами и никогда не уставать и слушать тебя бесконечно. У тебя самый приятный и милый голос<3",
+   "photo": "assets/6_pomni.jpg",
    "p": {
-    "lock": ""
+    "lock": "assets/6_lock.png"
    }
   },
   "7": {
@@ -1492,5 +1492,30 @@ window.PROJECT_DATA={
    908
   ]
  },
- "musicVolume": 0.4
+ "musicVolume": 0.4,
+ "skins": [
+  {
+   "id": "base",
+   "name": "Основной",
+   "img": ""
+  },
+  {
+   "id": "new",
+   "name": "Новый образ",
+   "img": "assets/skin2.png"
+  },
+  {
+   "id": "secret",
+   "name": "???",
+   "img": "assets/skin3.png",
+   "locked": true,
+   "unlockDay": null
+  }
+ ],
+ "panelGif": {
+  "img": "assets/skins.gif",
+  "x": 22.4,
+  "y": -26,
+  "size": 56
+ }
 };

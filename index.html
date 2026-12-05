@@ -6,12 +6,24 @@ header{text-align:center;padding:36px 20px 10px}header h1{font-size:clamp(2.6rem
 #m{position:relative}#ch{position:absolute;z-index:5;width:60px;height:60px;transform:translate(-50%,-88%);transition:left .24s linear,top .24s linear;pointer-events:none;font-size:46px;text-align:center;line-height:60px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 #ch img{width:100%;height:100%;object-fit:contain;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
 footer{text-align:center;color:var(--mute);padding:20px}
+.skins{position:fixed;left:16px;top:110px;width:210px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;text-align:center;box-shadow:0 12px 34px rgba(238,134,168,.25);z-index:30}
+.skins h3{font-size:1.5rem;margin-bottom:8px}.skins .btn{font-size:1.3rem;padding:6px 22px;margin:10px 0 0}.skins .btn[disabled]{opacity:.55;cursor:default}
+.sk-prev{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe3ec,#ebdffa);border-radius:18px;font-size:3.4rem;position:relative;overflow:hidden}
+.sk-prev img{max-width:80%;max-height:80%;object-fit:contain}.sk-prev.lock img{filter:brightness(0) opacity(.5)}.sk-prev .q{position:absolute;font:400 3.4rem var(--s);color:#6e4458}
+.sk-name{font:400 1.45rem var(--s);color:var(--rd);margin:8px 0 2px}.sk-nav{display:flex;align-items:center;justify-content:center;gap:12px}
+.sk-nav button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--rd);font-size:20px;line-height:1;cursor:pointer}
+#skDots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 3px}#skDots i.on{background:var(--rose)}
+.skbtn,.skx{display:none}.skbtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:50px;padding:0 18px;border-radius:25px;border:2px solid var(--line);background:#fff;color:var(--rd);font:400 1.3rem var(--s);cursor:pointer;box-shadow:0 8px 20px rgba(238,134,168,.35)}
+@media (max-width:1100px){.skins{display:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,300px);z-index:80}.skins.open{display:block}.skbtn{display:block}.skx{display:block;position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer}}
 #hearts{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #hearts i{position:absolute;top:-40px;font-style:normal;color:#f48fb1;opacity:.55;animation:hf linear infinite}
 @keyframes hf{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(var(--sw),55vh) rotate(18deg)}100%{transform:translate(0,112vh) rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){#hearts{display:none}}
 </style></head><body>
 <div id="hearts"></div>
+<aside class="skins" id="skins"><button class="skx" id="skX" aria-label="Закрыть">✕</button><h3>Образ персонажа</h3><div class="sk-prev" id="skPrev"></div><div class="sk-name" id="skName"></div>
+<div class="sk-nav"><button id="skL" aria-label="Предыдущий">‹</button><span id="skDots"></span><button id="skR" aria-label="Следующий">›</button></div><button class="btn b" id="skPick">Выбрать</button><p class="hint" id="skHint" style="margin-top:6px"></p></aside>
+<button class="skbtn" id="skBtn">Образ</button>
 <header><h1 id="t"></h1><div class="pr" id="pr"></div></header><main id="m"></main>
 <script src="data/data.js"></script><script src="shared/core.js"></script><script src="shared/map.js"></script>
 <script>
@@ -27,7 +39,21 @@ zs.forEach((z,k)=>{if(k>0&&!z.classList.contains('fog-zone')&&!R.D.openAll&&!see
 MAP.bg(M);
 let cnt=0;for(let n=1;n<=100;n++)if(R.open(n)&&R.chOpen(R.chOf(n)))cnt++;document.getElementById('pr').textContent='Открыто дней: '+cnt;
 const N=[...M.querySelectorAll('.n')],NM={};N.forEach(e=>NM[e.dataset.n]=e);const ch=document.getElementById('ch'),sl=ms=>new Promise(r=>setTimeout(r,ms));
-R.url(R.D.character).then(u=>{ch.innerHTML=u?`<img src="${u}" alt="" onerror="this.replaceWith('🧚')">`:'🧚'});
+// Образы персонажа
+const SK=R.D.skins&&R.D.skins.length?R.D.skins:[{id:'base',name:'Основной',img:''},{id:'new',name:'Новый образ',img:'assets/skin2.png'},{id:'secret',name:'???',img:'assets/skin3.png',locked:true}];
+const skOpen=s=>!s.locked||!!(s.unlockDay&&R.prog()[s.unlockDay]),skSrc=s=>R.url(s.img||R.D.character);
+let sel=localStorage.r100skin||SK[0].id;if(!SK.some(s=>s.id==sel&&skOpen(s)))sel=SK[0].id;let view=Math.max(0,SK.findIndex(s=>s.id==sel));
+const $s=id=>document.getElementById(id);
+async function applyChar(){const u=await skSrc(SK.find(z=>z.id==sel));ch.innerHTML=u?`<img src="${u}" alt="" onerror="this.replaceWith('🧚')">`:'🧚'}
+async function renderSkins(){const s=SK[view],op=skOpen(s),u=await skSrc(s);$s('skPrev').className='sk-prev'+(op?'':' lock');$s('skPrev').innerHTML=(u?`<img src="${u}" alt="" onerror="this.remove()">`:'🧚')+(op?'':'<span class="q">?</span>');
+ $s('skName').textContent=op?s.name:'???';$s('skDots').innerHTML=SK.map((z,k)=>`<i class="${k==view?'on':''}"></i>`).join('');
+ const b=$s('skPick');b.disabled=!op||s.id==sel;b.textContent=!op?'Закрыто':s.id==sel?'Выбрано ✓':'Выбрать';$s('skHint').textContent=op?'':'Этот образ пока неизвестен'}
+$s('skL').onclick=()=>{view=(view+SK.length-1)%SK.length;renderSkins()};$s('skR').onclick=()=>{view=(view+1)%SK.length;renderSkins()};
+$s('skPick').onclick=e=>{const s=SK[view];if(!skOpen(s))return;sel=s.id;localStorage.r100skin=sel;applyChar();renderSkins();R.burst(e.clientX,e.clientY,14);if(innerWidth<=1100)setTimeout(()=>$s('skins').classList.remove('open'),500)};
+$s('skBtn').onclick=e=>{e.stopPropagation();$s('skins').classList.toggle('open');renderSkins()};$s('skX').onclick=()=>$s('skins').classList.remove('open');
+document.addEventListener('click',e=>{const p=$s('skins');if(p.classList.contains('open')&&!p.contains(e.target)&&e.target!==$s('skBtn'))p.classList.remove('open')});
+applyChar();renderSkins();
+(async()=>{const g=R.D.panelGif;if(!g||!g.img)return;const u=await R.url(g.img);if(!u)return;const im=new Image();im.className='skgif';im.alt='';im.style.cssText=`position:absolute;left:${g.x}%;top:${g.y}px;width:${g.size||64}px;transform:translate(-50%,-50%);pointer-events:none;z-index:2`;im.onerror=()=>im.remove();im.src=u;$s('skins').appendChild(im)})();
 const at=n=>{const r=NM[n].getBoundingClientRect(),m=M.getBoundingClientRect();return[r.left-m.left+r.width/2,r.top-m.top+r.height/2]};
 const put=(n,anim=1)=>{const[x,y]=at(n);ch.style.transition=anim?'':'none';ch.style.left=x+'px';ch.style.top=y+'px'};
 let first=1;while(first<100&&pg[first])first++;let cur=+localStorage.r100pos||first;if(!NM[cur]||!R.open(cur))cur=NM[first]&&R.open(first)?first:1;

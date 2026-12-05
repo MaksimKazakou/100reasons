@@ -15,7 +15,7 @@ function sha256(m){const u=unescape(encodeURIComponent(m)),l=u.length,n=(((l+8)>
   let[A,B,C,D,E,F,G,I]=H;for(let i=0;i<64;i++){const t1=(I+(R(E,6)^R(E,11)^R(E,25))+((E&F)^(~E&G))+K[i]+a[i])|0,t2=((R(A,2)^R(A,13)^R(A,22))+((A&B)^(A&C)^(B&C)))|0;I=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0}
   H[0]=(H[0]+A)|0;H[1]=(H[1]+B)|0;H[2]=(H[2]+C)|0;H[3]=(H[3]+D)|0;H[4]=(H[4]+E)|0;H[5]=(H[5]+F)|0;H[6]=(H[6]+G)|0;H[7]=(H[7]+I)|0}
  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
-const PH='756cba48229a641c165814d59e8e9847643db10febc0587ddec45c292340478e';
+const PH='1e1cbb7bd576d8b63c5ad302c0b167b362e9389abe02a0a5467adf1ff05d9aa6';
 if(sessionStorage.r100adm==='1')document.body.classList.add('ok');
 document.getElementById('gf').onsubmit=e=>{e.preventDefault();if(sha256('r100:'+document.getElementById('gp').value)===PH){sessionStorage.r100adm='1';document.body.classList.add('ok')}else{document.getElementById('ge').textContent='Неверный пароль'}};
 </script><div class="w">
@@ -24,6 +24,14 @@ document.getElementById('gf').onsubmit=e=>{e.preventDefault();if(sha256('r100:'+
 <div class="card"><label>Имя</label><input id="her"><label>Дата начала проекта (день 1)</label><input type="date" id="st"><label>Персонаж на карте (PNG, лучше без фона)</label><input id="chp" placeholder="assets/character.png"><input type="file" accept="image/*" id="chf">
 <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="oa" style="width:auto"> Тестовый режим: все дни открыты</label><p class="hint">Зелёный день: открыт принудительно. Красный: закрыт. Без цвета: по дате.</p><div class="g" id="g"></div></div>
 <div class="card" id="f"></div>
+<div class="card" id="sk"></div>
+<div class="card" id="pg"><h3>Гифка на панели образов</h3><p class="hint">Загрузи гифку и перетащи её на макет панели туда, где она должна стоять. Её можно ставить и на край панели, и частично за край.</p>
+<input id="pgp" placeholder="assets/panel.gif"><input type="file" accept="image/*" id="pgf"><label>Размер: <b id="pgv"></b> px</label><input type="range" id="pgs" min="24" max="160" style="padding:0">
+<div id="pgm" style="position:relative;width:210px;min-height:300px;margin:18px auto;background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:0 12px 34px rgba(238,134,168,.25);text-align:center;padding-bottom:14px">
+<div style="font:400 1.5rem/1.1 var(--s);color:#d9648c;padding:16px 16px 8px">Образ персонажа</div><div style="height:150px;margin:0 16px;background:linear-gradient(135deg,#ffe3ec,#ebdffa);border-radius:18px"></div>
+<div style="font:400 1.45rem var(--s);color:#d9648c;margin-top:8px">Основной</div><div style="margin-top:6px;color:#b08a9d">‹ ● ○ ○ ›</div><div style="margin:10px auto 0;width:120px;padding:4px 0;border-radius:30px;background:#ee86a8;color:#fff;font:400 1.3rem var(--s)">Выбрать</div>
+<img id="pgi" alt="" style="position:absolute;transform:translate(-50%,-50%);cursor:grab;touch-action:none;display:none;user-select:none;-webkit-user-drag:none;outline:2px dashed #ee86a8;outline-offset:3px"></div>
+<p class="hint">Положение: слева <b id="pgx"></b>%, сверху <b id="pgy"></b> px</p></div>
 <div class="card"><h3>Все причины списком</h3><p class="hint">Одна причина на строку: первая строка — день 1, вторая — день 2 и так далее. Пустые строки пропускаются.</p><textarea id="bulk" style="min-height:180px"></textarea><button class="btn b" id="bk">Применить</button> <span class="hint" id="bm"></span></div>
 <div class="card"><button class="btn b" id="ex">Скачать data.js</button>
 <p class="hint">Скачай data.js, положи его в папку data/ репозитория, а загруженные файлы (ссылки ниже) положи в assets/.</p><div id="fl"></div></div></div>
@@ -37,6 +45,8 @@ quiz:[['qs','Вопросы (нужно 5): по строке «вопрос | �
 lockpick:[['lock','Фото замка','file']],
 simon:nn(6,i=>[['img'+i,'Картинка '+i,'file']]),
 melody:nn(3,i=>[['audio'+i,'Трек '+i+': аудио','file'],['options'+i,'Трек '+i+': варианты через ;','text'],['answer'+i,'Трек '+i+': номер правильного','text']]),
+find:[['target','Что нужно найти (картинка)','file'],['bg','Фон поля','file'],...nn(8,i=>[['obj'+i,'Предмет-помеха '+i,'file']])],
+shell:[['cup','Стаканчик (картинка)','file'],['item','Предмет под стаканчиком','file']],
 hero:nn(5,i=>[['photo'+i,'Герой '+i+': картинка','file'],['options'+i,'Герой '+i+': варианты через ;','text'],['answer'+i,'Герой '+i+': номер правильного','text']])};
 const A=(k,v)=>{D.days[cur]=D.days[cur]||{};D.days[cur][k]=v;sv();grid()};
 function grid(){$('g').innerHTML='';for(let n=1;n<=100;n++){const b=document.createElement('button'),a=(D.days[n]||{}).access;b.textContent=n;b.className=(a=='open'?'open ':a=='locked'?'locked ':'')+(n==cur?'cur':'');b.onclick=()=>setDay(n,1);$('g').appendChild(b)}}
@@ -53,6 +63,18 @@ $('her').value=D.herName||'';$('her').oninput=e=>{D.herName=e.target.value;sv()}
 $('ex').onclick=()=>{sv();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.PROJECT_DATA='+JSON.stringify(D,(k,v)=>k=='_fp'?undefined:v,1)+';'],{type:'text/javascript'}));a.download='data.js';a.click()};
 $('chp').value=D.character||'';$('chp').oninput=e=>{D.character=e.target.value;sv()};$('chf').onchange=async()=>{const f=$('chf').files[0];if(!f)return;const nm='assets/'+f.name;await R.put(nm,f);D.character=nm;$('chp').value=nm;sv();files()};
 $('oa').checked=!!D.openAll;$('oa').onchange=e=>{D.openAll=e.target.checked;sv()};
+D.skins=D.skins&&D.skins.length?D.skins:[{id:'base',name:'Основной',img:''},{id:'new',name:'Новый образ',img:'assets/skin2.png'},{id:'secret',name:'???',img:'assets/skin3.png',locked:true,unlockDay:null}];
+$('sk').innerHTML='<h3>Образы персонажа</h3><p class="hint">Первый образ без картинки использует файл персонажа с карты.</p>'+D.skins.map((s,i)=>`<label>Образ ${i+1}: название</label><input data-s="${i}.name" value="${s.name||''}"><label>Картинка (путь в assets/)</label><input data-s="${i}.img" value="${s.img||''}"><input type="file" accept="image/*" data-su="${i}"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" data-s="${i}.locked" ${s.locked?'checked':''}> Закрыт</label><label>Открыть после прохождения дня №</label><input data-s="${i}.unlockDay" value="${s.unlockDay||''}">`).join('');
+$('sk').querySelectorAll('[data-s]').forEach(el=>el.onchange=el.oninput=()=>{const[i,k]=el.dataset.s.split('.');D.skins[i][k]=k=='locked'?el.checked:k=='unlockDay'?(+el.value||null):el.value;sv()});
+$('sk').querySelectorAll('[data-su]').forEach(el=>el.onchange=async()=>{const f=el.files[0];if(!f)return;const nm='assets/'+f.name;await R.put(nm,f);D.skins[el.dataset.su].img=nm;sv();el.previousElementSibling.previousElementSibling.value=nm;files()});
+D.panelGif=D.panelGif||{img:'',x:80,y:8,size:64};const PG=D.panelGif;
+async function pgDraw(){const u=await R.url(PG.img),i=$('pgi');i.style.display=u?'block':'none';if(u)i.src=u;i.style.width=PG.size+'px';i.style.left=PG.x+'%';i.style.top=PG.y+'px';$('pgv').textContent=PG.size;$('pgs').value=PG.size;$('pgx').textContent=Math.round(PG.x);$('pgy').textContent=Math.round(PG.y);$('pgp').value=PG.img||''}
+$('pgp').oninput=e=>{PG.img=e.target.value;sv();pgDraw()};$('pgs').oninput=e=>{PG.size=+e.target.value;sv();pgDraw()};
+$('pgf').onchange=async()=>{const f=$('pgf').files[0];if(!f)return;const nm='assets/'+f.name;await R.put(nm,f);PG.img=nm;sv();pgDraw();files()};
+{let dr=0;const pi=$('pgi'),pm=$('pgm'),cl=(v,a,b)=>Math.max(a,Math.min(b,v));pi.onpointerdown=e=>{dr=1;pi.setPointerCapture(e.pointerId);pi.style.cursor='grabbing';e.preventDefault()};
+pi.onpointermove=e=>{if(!dr)return;const r=pm.getBoundingClientRect();PG.x=+cl((e.clientX-r.left)/r.width*100,-30,130).toFixed(1);PG.y=Math.round(cl(e.clientY-r.top,-70,r.height+70));pi.style.left=PG.x+'%';pi.style.top=PG.y+'px';$('pgx').textContent=Math.round(PG.x);$('pgy').textContent=PG.y};
+pi.onpointerup=pi.onpointercancel=()=>{if(!dr)return;dr=0;pi.style.cursor='grab';sv()}}
+pgDraw();
 $('bulk').value=Array.from({length:100},(_,i)=>(D.days[i+1]||{}).reason||'').join('\n');
 $('bk').onclick=()=>{let c=0;$('bulk').value.split('\n').slice(0,100).forEach((t,i)=>{t=t.trim();if(t){const n=i+1;D.days[n]=D.days[n]||{};D.days[n].reason=t;c++}});sv();form();$('bm').textContent='Записано причин: '+c}
 sv();
