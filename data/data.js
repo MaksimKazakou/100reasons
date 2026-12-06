@@ -95,17 +95,17 @@ window.PROJECT_DATA={
    "game": "simon",
    "d": 2,
    "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
+   "reason": "Я люблю тебя потому что ты делаешь мою жизнь особенной",
+   "memory": "Ограбили мак с любимой и вкусно кушали",
+   "note": "До тебя я даже не представлял, насколько сильно один человек может изменить мои чувства и привычный мир. И я очень счастлив, что этим человеком оказалась именно ты.",
+   "photo": "assets/7_pomni.jpg",
    "p": {
-    "img1": "",
-    "img2": "",
-    "img3": "",
-    "img4": "",
-    "img5": "",
-    "img6": ""
+    "img1": "assets/7_jtem1.png",
+    "img2": "assets/7_jtem2.png",
+    "img3": "assets/7_jtem3.png",
+    "img4": "assets/7_jtem4.png",
+    "img5": "assets/7_jtem5.png",
+    "img6": "assets/7_jtem6.png"
    }
   },
   "8": {
