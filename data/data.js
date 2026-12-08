@@ -125,20 +125,20 @@ window.PROJECT_DATA={
    "game": "melody",
    "d": 1,
    "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
+   "reason": "Я люблю тебя потому что ты вызываешь у меня улыбку",
+   "memory": "Люблю гулять с тобой и проводить время",
+   "note": "Иногда достаточно просто увидеть твоё сообщение или вспомнить о тебе, чтобы я начал улыбаться как дурачок. И еще ты очень смешно шутишь<3",
+   "photo": "assets/9_pomni.jpg",
    "p": {
-    "audio1": "",
-    "audio2": "",
-    "audio3": "",
-    "options1": "Песня 1; Песня 2; Песня 3",
-    "options2": "Песня 1; Песня 2; Песня 3",
-    "options3": "Песня 1; Песня 2; Песня 3",
+    "audio1": "assets/9_song1.mp3",
+    "audio2": "assets/9_song2.mp3",
+    "audio3": "assets/9_song3.mp3",
+    "options1": "Девятиэтажки; По крышке; Сухие розы",
+    "options2": "Mein Herz brennt; Rosenrot; Engel",
+    "options3": "Почему ты еще не фанат?; Тп на аме; Ну и что, что я вор?",
     "answer1": "1",
-    "answer2": "1",
-    "answer3": "1"
+    "answer2": "3",
+    "answer3": "3"
    }
   },
   "10": {
