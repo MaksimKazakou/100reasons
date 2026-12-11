@@ -171,75 +171,100 @@ window.PROJECT_DATA={
    "game": "find",
    "d": 1,
    "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
+   "reason": "Я люблю тебя потому что ты очень забавная",
+   "memory": "пенгвини в зоопарке",
+   "note": "Мне нравится смеяться вместе с тобой над всякими глупостями. Я хочу, чтобы у нас всегда было как можно больше таких смешных моментов.",
+   "photo": "assets/11_pomni.jpg",
    "p": {
-    "target": "",
-    "bg": "",
-    "obj1": "",
-    "obj2": "",
-    "obj3": "",
-    "obj4": "",
-    "obj5": "",
-    "obj6": "",
-    "obj7": "",
-    "obj8": ""
+    "target": "assets/1_char.gif",
+    "bg": "assets/11_bg.png",
+    "obj1": "assets/11_item1.png",
+    "obj2": "assets/11_item2.png",
+    "obj3": "assets/11_item3.png",
+    "obj4": "assets/11_item4.png",
+    "obj5": "assets/11_item5.png",
+    "obj6": "assets/11_item6.png",
+    "obj7": "assets/11_item7.png",
+    "obj8": "assets/11_item8.png"
    }
   },
   "12": {
    "game": "shell",
    "d": 1,
    "access": "auto",
+   "reason": "люблю тебя потому что мне нравится заботиться о тебе",
+   "memory": "Делал косички любимой девочке",
+   "note": "Мне хочется делать маленькие приятности, радовать тебя и следить за тем, чтобы ты чаще улыбалась. Я обожаю выбирать для тебя подарочки, устраивать сюрпризы и видеть, как ты радуешься даже самым маленьким мелочам. ❤️",
+   "photo": "assets/12_pomni.jpg",
+   "p": {
+    "cup": "assets/12_stakan.png",
+    "item": "assets/1_finish.png"
+   }
+  },
+  "13": {
+   "game": "snake",
+   "d": 1,
+   "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
    "p": {
-    "cup": "",
-    "item": ""
+    "bg": "",
+    "head": "",
+    "food": ""
    }
   },
-  "13": {
-   "game": "",
-   "d": 1,
-   "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
-   "p": {}
-  },
   "14": {
-   "game": "",
+   "game": "doodle",
    "d": 1,
    "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
-   "p": {}
+   "p": {
+    "char": "",
+    "bg": ""
+   }
   },
   "15": {
-   "game": "",
+   "game": "match3",
    "d": 1,
    "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
-   "p": {}
+   "p": {
+    "img1": "",
+    "img2": "",
+    "img3": "",
+    "img4": "",
+    "img5": "",
+    "img6": ""
+   }
   },
   "16": {
-   "game": "",
-   "d": 1,
+   "game": "memory",
+   "d": 2,
    "access": "auto",
    "reason": "",
    "memory": "",
    "note": "",
    "photo": "",
-   "p": {}
+   "p": {
+    "img1": "",
+    "img2": "",
+    "img3": "",
+    "img4": "",
+    "img5": "",
+    "img6": "",
+    "img7": "",
+    "img8": "",
+    "img9": "",
+    "img10": ""
+   }
   },
   "17": {
    "game": "",
