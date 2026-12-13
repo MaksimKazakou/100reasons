@@ -1,4 +1,4 @@
-(window.G=window.G||{}).doodle=async(box,o,win)=>{const p=o.p,d=Math.max(0,Math.min(2,(o.d||1)-1)),W=320,H=480,goal=+p.goal||[80,120,160][d],
+(window.G=window.G||{}).doodle=async(box,o,win)=>{const p=o.p,d=Math.max(0,Math.min(2,(o.d||1)-1)),W=320,H=480,goal=+p.goal||[80,120,160][d]*4,
 K=Math.max(.8,Math.min((innerWidth-36)/W,(innerHeight-230)/H,1.7)),dpr=Math.min(2,window.devicePixelRatio||1),S=K*dpr,
 L=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 const ch=await L(await o.u(p.char)),bg=await L(await o.u(p.bg)),PH=ch?Math.min(54,ch.height*(54/Math.max(ch.height,1))):42,PWd=ch?Math.min(60,PH*ch.width/ch.height):40;
