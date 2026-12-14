@@ -1,4 +1,4 @@
-(window.G=window.G||{}).match3=async(box,o,win)=>{const p=o.p,d=Math.max(0,Math.min(2,(o.d||1)-1)),C=7,R=8,goal=+p.goal||[300,500,800][d],W=Math.min(innerWidth-40,440),cs=W/C,sl=ms=>new Promise(r=>setTimeout(r,ms));
+(window.G=window.G||{}).match3=async(box,o,win)=>{const p=o.p,d=Math.max(0,Math.min(2,(o.d||1)-1)),C=7,R=8,goal=+p.goal||[300,500,800][d]*5,W=Math.min(innerWidth-40,440),cs=W/C,sl=ms=>new Promise(r=>setTimeout(r,ms));
 const imgs=[];for(let i=1;i<=6;i++)imgs.push(await o.u(p['img'+i]));
 const em=['🍓','🍋','🫐','🍇','🍑','🥝'],col=['#f8a5c2','#ffe08a','#b9c6f5','#d6b3f0','#ffc9a8','#bde5a8'];
 box.innerHTML=`<h3>Три в ряд</h3><p class="hint" id="m" style="margin:4px 0"></p><div id="bd" style="position:relative;width:${W}px;height:${R*cs}px;margin:0 auto;box-sizing:content-box;touch-action:none;user-select:none;background:#fff5f8;border-radius:16px;border:3px solid #fff;box-shadow:0 8px 24px rgba(190,90,130,.25);overflow:hidden"></div><p class="hint">Меняй соседние картинки местами и собирай по три и больше одинаковых</p>`;

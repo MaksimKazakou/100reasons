@@ -232,17 +232,17 @@ window.PROJECT_DATA={
    "game": "match3",
    "d": 1,
    "access": "auto",
-   "reason": "",
-   "memory": "",
-   "note": "",
-   "photo": "",
+   "reason": "Я люблю тебя за то, что ты меняешь моё представление о счастье",
+   "memory": "Пили ягерь с шаурмой",
+   "note": "Я понял, что счастье необязательно должно быть чем-то грандиозным. Иногда это просто разговор с тобой перед сном, твоё сообщение среди дня или возможность услышать твой голос❤️",
+   "photo": "assets/15_pomni.jpg",
    "p": {
-    "img1": "",
-    "img2": "",
-    "img3": "",
-    "img4": "",
-    "img5": "",
-    "img6": ""
+    "img1": "assets/15_item1.png",
+    "img2": "assets/15_item2.png",
+    "img3": "assets/15_item3.png",
+    "img4": "assets/15_item4.png",
+    "img5": "assets/15_item5.png",
+    "img6": "assets/15_item6.png"
    }
   },
   "16": {
