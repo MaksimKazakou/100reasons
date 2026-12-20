@@ -1,7 +1,7 @@
 window.PROJECT_DATA={
  "start": "2026-12-01",
  "herName": "Ирки",
- "openAll": false,
+ "openAll": true,
  "music": "assets/music.mp3",
  "days": {
   "1": {
@@ -348,14 +348,28 @@ window.PROJECT_DATA={
    }
   },
   "21": {
-   "game": "",
+   "game": "invoker",
    "d": 1,
    "access": "auto",
-   "reason": "",
+   "reason": "Сегодня не будет причины просто прочитай",
    "memory": "",
-   "note": "",
+   "note": "Я хотел тебе сказать что ты стала для меня самым близким и дорогим человеком в этом мире, я знаю что обидел тебя невероятно и я искринне сожалею, я правда очень жалею обо всей хуйне что я мог тебе сказать и так же о всех действиях которыми я мог тебя выбисить. Ты лучшее что было в моей жизни я и очень надеюсь что ты сможешь простить меня и мы сможем помириться. Я люблю тебя безумно оно и так ясно, знаю что мы сейчас поругались но если ты это читаешь то я надеюсь ты сможешь поверить мне что я правда во всем каюсь и очень хочу провести с тобой новый год и сделать его лучшим в твоей жизни. Ты та ради которой я готов на все. Еще раз прости за все что я мог сказать плохого я себя ебануто виню за всю хуйню и надеюсь что ты сможешь меня простить<3                                      твой максимка",
    "photo": "",
-   "p": {}
+   "p": {
+    "orbQ": "assets/21_invoker_quas.png",
+    "orbW": "assets/21_invoker_wex.png",
+    "orbE": "assets/21_invoker_exort.png",
+    "spell1": "assets/21_invoker_cold_snap.png",
+    "spell2": "assets/21_invoker_ghost_walk.png",
+    "spell3": "assets/21_invoker_ice_wall.png",
+    "spell4": "assets/21_invoker_emp.png",
+    "spell5": "assets/21_invoker_tornado.png",
+    "spell6": "assets/21_invoker_alacrity.png",
+    "spell7": "assets/21_invoker_sun_strike.png",
+    "spell8": "assets/21_invoker_forge_spirit.png",
+    "spell9": "assets/21_invoker_chaos_meteor.png",
+    "spell10": "assets/21_invoker_deafening_blast.png"
+   }
   },
   "22": {
    "game": "",
